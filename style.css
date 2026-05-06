@@ -1,0 +1,158 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: 16px; /* prevent iOS zoom on input focus */
+  overflow: hidden;
+}
+
+#canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Controls overlay */
+#controls {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.4s ease;
+  white-space: nowrap;
+}
+
+#controls.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 44px minimum tap targets */
+#track-select,
+#play-btn,
+#volume-label {
+  min-height: 44px;
+  font-size: 16px;
+  touch-action: manipulation;
+}
+
+#track-select {
+  background: #111;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 0.25rem;
+  padding: 0 0.5rem;
+  cursor: pointer;
+  max-width: 180px;
+}
+
+#play-btn {
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 0.25rem;
+  padding: 0 1rem;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.15s;
+}
+
+#play-btn:hover,
+#play-btn:focus {
+  background: #333;
+  outline: 2px solid #888;
+}
+
+#volume-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: #bbb;
+}
+
+#volume-slider {
+  width: 90px;
+  cursor: pointer;
+  accent-color: #4af;
+}
+
+/* Drag-and-drop hint */
+#hint {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#hint.hidden {
+  opacity: 0;
+}
+
+/* Drop overlay (active during drag) */
+#drop-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: rgba(0, 100, 255, 0.18);
+  border: 3px dashed rgba(100, 180, 255, 0.7);
+  border-radius: 0.5rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+#drop-overlay.active {
+  opacity: 1;
+}
+
+/* Mobile: stack controls vertically on narrow screens */
+@media (max-width: 480px) {
+  #controls {
+    flex-direction: column;
+    align-items: stretch;
+    width: calc(100vw - 2rem);
+    bottom: 1rem;
+  }
+
+  #track-select {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  #volume-label {
+    justify-content: space-between;
+  }
+
+  #volume-slider {
+    flex: 1;
+    width: auto;
+  }
+}
